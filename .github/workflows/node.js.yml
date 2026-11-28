@@ -1,0 +1,42 @@
+name: Node.js CI
+
+# 1. Trriger the workflow on pushes or pull requests to the main branch
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    # 2. Specify the virtual machine environment
+    runs-on: ubuntu-latest
+
+    # 3. Test across multiple Node.js versions (optional , or use a single
+    strategy:
+      matrix:
+        node-version: [ 20.x, 22.x ]
+
+    steps:
+      # 4. Download your repository code onto the runner
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # 5. Install Node.js and enable npm caching for faster runs
+      - name: Use Node.js ${{ matrix. node-virsion }}
+        uses: actions/setup-node@v7
+        with:
+          node-virsion: ${{ martix.node-virsion }}
+          cache: 'npm'
+      # 6. Install exatct dependencies from package-lock.json
+      - name: Install dependencies
+        run: nm ci
+
+      # 7. Run build Script
+      - name: Build project
+        run: npm run build --if-present
+
+      # 8. Execute automated test
+      - name: Run test
+        run: npm test
