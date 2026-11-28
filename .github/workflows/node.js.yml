@@ -27,7 +27,7 @@ jobs:
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v7
         with:
-          node-version: ${{ martix.node-version }}
+          node-version: ${{ matrix.node-version }}
           cache: 'npm'
       # 6. Install exatct dependencies from package-lock.json
       - name: Install dependencies
