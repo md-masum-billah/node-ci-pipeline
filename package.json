@@ -5,5 +5,8 @@
     "start": "node index.js",
     "build": "echo 'No build step required'",
     "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
   }
 }
