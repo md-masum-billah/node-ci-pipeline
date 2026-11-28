@@ -27,7 +27,7 @@ jobs:
       - name: Use Node.js ${{ matrix. node-virsion }}
         uses: actions/setup-node@v7
         with:
-          node-virsion: ${{ martix.node-virsion }}
+          node-version: ${{ martix.node-virsion }}
           cache: 'npm'
       # 6. Install exatct dependencies from package-lock.json
       - name: Install dependencies
