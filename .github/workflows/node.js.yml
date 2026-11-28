@@ -31,7 +31,7 @@ jobs:
           cache: 'npm'
       # 6. Install exatct dependencies from package-lock.json
       - name: Install dependencies
-        run: nm ci
+        run: npm ci
 
       # 7. Run build Script
       - name: Build project
